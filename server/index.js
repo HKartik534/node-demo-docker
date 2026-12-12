@@ -1,8 +1,10 @@
 const express=require('express')
+const path=require('path')
 const app=express()
 const cors=require('cors')
 app.use(cors())
-app.get("/",(req,res)=>{
+app.use(express.static(path.join(__dirname,"public")))
+app.get("/api",(req,res)=>{
     res.send({
         status:500,
         success:true,
