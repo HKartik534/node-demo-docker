@@ -1,12 +1,26 @@
+FROM node:22-slim AS frontend
+
+WORKDIR /client
+
+COPY client/docker-demo/package.json ./
+
+RUN npm i
+
+COPY client/docker-demo/ .
+
+RUN npm run build
+
 FROM node:22-slim
 
 WORKDIR /app
 
-COPY package.json ./
+COPY server/package.json ./
 
-RUN npm install
+RUN npm i
 
-COPY . .
+COPY server/ .
+
+COPY --from=frontend /client/dist ./public
 
 EXPOSE 5000
 
