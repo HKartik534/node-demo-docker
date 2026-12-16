@@ -1,0 +1,16 @@
+services:
+ server:
+  build: ./server
+  restart: unless-stoped
+ client:
+  build: ./client/docker-demo
+  ports:
+   - "80:80"
+  depends_on:
+   - server
+  restart: unless-stoped
+
+
+
+
+
