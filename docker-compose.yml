@@ -1,7 +1,7 @@
 services:
  server:
   build: ./server
-  restart: unless-stoped
+  restart: unless-stopped
  client:
   build: ./client/docker-demo
   ports:
